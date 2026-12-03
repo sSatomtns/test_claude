@@ -1,0 +1,131 @@
+:root {
+  --main: #0f766e; --main-l: #ccfbf1; --bg: #f4f6f5; --card: #fff;
+  --text: #1f2937; --sub: #6b7280; --line: #e5e7eb; --ng: #dc2626;
+  --m0: #2563eb; --m1: #db2777; --m2: #ea580c; --m3: #7c3aed;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  padding-bottom: calc(72px + env(safe-area-inset-bottom));
+}
+a { color: var(--main); }
+main { max-width: 640px; margin: 0 auto; padding: 12px; }
+
+/* ヘッダー */
+.top {
+  position: sticky; top: 0; z-index: 10; background: var(--main); color: #fff;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+}
+.top h1 { font-size: 17px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 下部タブ */
+.tabs {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 10; display: flex;
+  background: #fff; border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tabs a {
+  flex: 1; text-align: center; padding: 8px 0 6px; font-size: 12px;
+  color: var(--sub); text-decoration: none;
+}
+.tabs a span { display: block; font-size: 22px; line-height: 1.2; filter: grayscale(1); opacity: .6; }
+.tabs a.on { color: var(--main); font-weight: bold; }
+.tabs a.on span { filter: none; opacity: 1; }
+
+/* カード */
+.card {
+  background: var(--card); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.06);
+}
+.card h2 { font-size: 16px; margin: 4px 0; word-break: break-word; }
+.card h2 a { text-decoration: none; }
+.memo { margin: 6px 0; font-size: 14px; color: #374151; white-space: normal; word-break: break-word; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; }
+.by { color: var(--sub); margin-left: auto; }
+.tag { background: #f3f4f6; border-radius: 99px; padding: 1px 8px; color: #374151; }
+.tag.ok { background: var(--main); color: #fff; }
+.tag.ng { background: #fee2e2; color: var(--ng); font-weight: bold; }
+.empty { text-align: center; color: var(--sub); padding: 32px 0; }
+
+.actions { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+.actions.sub { font-size: 13px; gap: 16px; }
+.voters { font-size: 12px; color: var(--sub); }
+.item.decided { border-left: 4px solid var(--main); }
+
+/* フォーム */
+.form summary { font-weight: bold; color: var(--main); cursor: pointer; list-style: none; padding: 2px 0; }
+.form summary::-webkit-details-marker { display: none; }
+.form form { margin-top: 10px; }
+input, select, textarea, button, .btn { font: inherit; }
+input, select, textarea {
+  width: 100%; padding: 10px; margin-bottom: 8px; border: 1px solid #d1d5db;
+  border-radius: 8px; background: #fff; font-size: 16px; /* iOSのズーム防止 */
+}
+textarea { resize: vertical; }
+.row { display: flex; gap: 8px; }
+.row > * { flex: 1; min-width: 0; }
+button, .btn {
+  border: 1px solid #d1d5db; background: #fff; border-radius: 8px; padding: 10px 14px;
+  cursor: pointer; text-align: center; text-decoration: none; color: var(--text);
+}
+button.primary { background: var(--main); color: #fff; border-color: var(--main); font-weight: bold; width: 100%; }
+button.link, a.link {
+  border: 0; background: none; padding: 4px 0; color: var(--sub); text-decoration: underline; font-size: 13px;
+}
+button.link.light { color: #fff; text-decoration: none; font-size: 14px; }
+button.danger { color: var(--ng); }
+form.inline { display: inline; margin: 0; }
+button.vote { border-radius: 99px; padding: 6px 14px; }
+button.vote.on { background: var(--main-l); border-color: var(--main); color: var(--main); font-weight: bold; }
+
+/* チップ（フィルタ・選択） */
+.chips { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 10px; -webkit-overflow-scrolling: touch; }
+.chips a, .chips span {
+  flex-shrink: 0; padding: 6px 12px; border-radius: 99px; background: #fff;
+  border: 1px solid var(--line); font-size: 14px; color: var(--text); text-decoration: none;
+}
+.chips a.on { background: var(--main); border-color: var(--main); color: #fff; }
+.chips.pick { flex-wrap: wrap; }
+.chips.pick input { display: none; }
+.chips.pick span { display: inline-block; padding: 10px 16px; cursor: pointer; }
+.chips.pick input:checked + span { background: var(--main); color: #fff; border-color: var(--main); }
+
+/* 行程 */
+.day { font-size: 15px; margin: 18px 4px 8px; color: var(--sub); }
+.day.today { color: var(--main); }
+.day.today::after { content: " 今日"; font-size: 12px; }
+.plan { display: flex; gap: 12px; border-left: 4px solid #9ca3af; }
+.plan .time { font-weight: bold; font-variant-numeric: tabular-nums; min-width: 44px; padding-top: 2px; }
+.plan .body { flex: 1; min-width: 0; }
+.plan.m0 { border-left-color: var(--m0); } .plan.m0 .who { background: var(--m0); color: #fff; }
+.plan.m1 { border-left-color: var(--m1); } .plan.m1 .who { background: var(--m1); color: #fff; }
+.plan.m2 { border-left-color: var(--m2); } .plan.m2 .who { background: var(--m2); color: #fff; }
+.plan.m3 { border-left-color: var(--m3); } .plan.m3 .who { background: var(--m3); color: #fff; }
+.plan.all { border-left-color: var(--main); } .plan.all .who { background: var(--main); color: #fff; }
+
+/* TODO */
+.todo { display: flex; gap: 12px; align-items: flex-start; }
+.todo .body { flex: 1; min-width: 0; }
+.todo h2 { margin-top: 2px; }
+button.check {
+  width: 28px; height: 28px; padding: 0; border-radius: 50%; border: 2px solid var(--main);
+  color: #fff; font-size: 15px; line-height: 1; flex-shrink: 0;
+}
+.todo.done button.check { background: var(--main); }
+.todo.done h2 { text-decoration: line-through; color: var(--sub); }
+
+/* ログイン */
+.login { padding-top: 15vh; }
+.login h1 { text-align: center; font-size: 22px; }
+.login label { display: block; font-weight: bold; margin: 6px 0; }
+
+/* 通知 */
+.toast {
+  position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 20;
+  background: rgba(31,41,55,.92); color: #fff; padding: 8px 16px; border-radius: 99px; font-size: 14px;
+  animation: fade 2.5s forwards;
+}
+@keyframes fade { 0%, 70% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
