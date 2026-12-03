@@ -190,3 +190,35 @@ input, select, textarea, button { font: inherit; }
   background: var(--color-main);
   color: #fff;
 }
+
+/* ---------- フォーム：横並び（日付と時刻など） ---------- */
+.form-row { display: flex; gap: 8px; }
+.form-row > * { flex: 1; min-width: 0; }
+
+/* ---------- 行程 ---------- */
+.date-heading {
+  margin: 18px 4px 8px;
+  font-size: 15px;
+  color: var(--color-sub-text);
+}
+.date-heading.is-today { color: var(--color-main); }
+.plan-card {
+  display: flex;
+  gap: 12px;
+  border-left: 4px solid #9ca3af;
+}
+.plan-time {
+  min-width: 44px;
+  padding-top: 2px;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums; /* 数字の幅をそろえて時刻の縦位置をそろえる */
+}
+.plan-body { flex: 1; min-width: 0; }
+
+/* メンバーごとの色（config の members の並び順 0〜3 に対応） */
+.member-0 { --color-member: #2563eb; }
+.member-1 { --color-member: #db2777; }
+.member-2 { --color-member: #ea580c; }
+.member-3 { --color-member: #7c3aed; }
+.plan-card[class*="member-"] { border-left-color: var(--color-member); }
+.plan-card[class*="member-"] .member-tag { background: var(--color-member); color: #fff; }

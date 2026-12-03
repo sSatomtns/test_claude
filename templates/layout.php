@@ -5,9 +5,10 @@ declare(strict_types=1);
 // render() から呼ばれ、$pageTitle, $tripTitle, $currentPage, $contentTemplate を受け取る。
 
 $flashMessage = takeFlashMessage();
-// 下部タブ。行程・TODOページを作ったらここに追加する
+// 下部タブ。TODOページを作ったらここに追加する
 $tabs = [
     'candidates' => ['url' => 'candidates.php', 'icon' => '📍', 'label' => '候補'],
+    'plans'      => ['url' => 'plans.php', 'icon' => '🗓️', 'label' => '行程'],
 ];
 ?>
 <!DOCTYPE html>

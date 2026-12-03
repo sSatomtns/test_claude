@@ -51,13 +51,6 @@ function validateCandidateInput(array $post, array $categories): array
     return [$input, $errors];
 }
 
-/** POST/GET で送られた id を正の整数として取り出す。不正なら null */
-function readId(mixed $value): ?int
-{
-    $id = filter_var($value, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
-    return $id === false ? null : $id;
-}
-
 // 表示用の初期値（GETで開いたとき、または入力エラーで再表示するときに使う）
 $formInput = ['title' => '', 'category' => $categories[0], 'memo' => ''];
 $formErrors = [];

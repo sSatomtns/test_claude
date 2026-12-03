@@ -40,6 +40,38 @@ function textLength(string $text): int|false
     return iconv_strlen($text, 'UTF-8');
 }
 
+/** POST/GET で送られた id を正の整数として取り出す。不正なら null */
+function readId(mixed $value): ?int
+{
+    $id = filter_var($value, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+    return $id === false ? null : $id;
+}
+
+/**
+ * 'YYYY-MM-DD' 形式で、実在する日付か（2027-02-30 などを弾く）。
+ * input type="date" は古いブラウザや手作りのリクエストでは任意の文字列になりうるため、サーバー側で確認する。
+ */
+function isValidDate(string $value): bool
+{
+    $date = DateTimeImmutable::createFromFormat('!Y-m-d', $value);
+    // 形式どおりに読めても 2027-02-30 は 3/2 に繰り上がるため、元の文字列に戻るかで実在を確認する
+    return $date !== false && $date->format('Y-m-d') === $value;
+}
+
+/** 'HH:MM' 形式（00:00〜23:59）か */
+function isValidTime(string $value): bool
+{
+    return preg_match('/\A([01]\d|2[0-3]):[0-5]\d\z/', $value) === 1;
+}
+
+/** 'YYYY-MM-DD' を「1/10(日)」のような短い表示にする */
+function formatShortDate(string $value): string
+{
+    $weekdays = ['日', '月', '火', '水', '木', '金', '土'];
+    $date = new DateTimeImmutable($value);
+    return $date->format('n/j') . '(' . $weekdays[(int)$date->format('w')] . ')';
+}
+
 /**
  * CSRFトークンを返す（なければ作ってセッションに保存する）。
  * フォームに埋め込み、POST時に同じ値が送られてきたかを確認することで、
