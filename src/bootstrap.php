@@ -20,6 +20,7 @@ session_set_cookie_params([
 ]);
 session_start();
 
+require __DIR__ . '/helpers.php';
 require __DIR__ . '/database.php';
 
 $pdo = connectDatabase($config['databasePath']);
