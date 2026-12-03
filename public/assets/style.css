@@ -1,0 +1,224 @@
+/* スマートフォン（幅375px前後）を基準にしたスタイル */
+
+:root {
+  --color-main: #0f766e;
+  --color-main-light: #ccfbf1;
+  --color-background: #f4f6f5;
+  --color-card: #fff;
+  --color-text: #1f2937;
+  --color-sub-text: #6b7280;
+  --color-border: #e5e7eb;
+  --color-danger: #dc2626;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  /* 下部タブに最後のカードが隠れないよう余白を取る */
+  padding-bottom: calc(72px + env(safe-area-inset-bottom));
+}
+
+a { color: var(--color-main); }
+
+/* ---------- ヘッダー ---------- */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-main);
+  color: #fff;
+  padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+}
+.app-header h1 {
+  margin: 0;
+  font-size: 17px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 12px;
+}
+
+/* ---------- 下部タブ ---------- */
+.tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  background: #fff;
+  border-top: 1px solid var(--color-border);
+  padding-bottom: env(safe-area-inset-bottom); /* iPhoneのホームバー分 */
+}
+.tab-bar a {
+  flex: 1;
+  padding: 8px 0 6px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-sub-text);
+  text-decoration: none;
+}
+.tab-bar .tab-icon { display: block; font-size: 22px; line-height: 1.2; }
+.tab-bar a.is-current { color: var(--color-main); font-weight: bold; }
+
+/* ---------- メッセージ ---------- */
+.flash-message {
+  max-width: 640px;
+  margin: 12px auto 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--color-main-light);
+  color: var(--color-main);
+  font-size: 14px;
+}
+.empty-message {
+  padding: 32px 0;
+  text-align: center;
+  color: var(--color-sub-text);
+}
+
+/* ---------- カード ---------- */
+.card {
+  margin-bottom: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--color-card);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .06);
+}
+.card-meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; }
+.card-title { margin: 4px 0; font-size: 16px; word-break: break-word; }
+.card-memo { margin: 6px 0; font-size: 14px; color: #374151; word-break: break-word; }
+.card-actions { display: flex; gap: 16px; align-items: center; margin-top: 6px; }
+.card-actions form { margin: 0; }
+.tag {
+  padding: 1px 8px;
+  border-radius: 99px;
+  background: #f3f4f6;
+  color: #374151;
+}
+
+/* ---------- フォーム ---------- */
+.form-card summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: var(--color-main);
+}
+.entry-form { margin-top: 10px; }
+.entry-form label {
+  display: block;
+  margin: 8px 0 4px;
+  font-size: 14px;
+  font-weight: bold;
+}
+input, select, textarea, button { font: inherit; }
+.entry-form input,
+.entry-form select,
+.entry-form textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 16px; /* 16px未満だとiPhoneで入力時に画面が拡大されるため */
+}
+.entry-form textarea { resize: vertical; }
+.field-error {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--color-danger);
+}
+.form-buttons { display: flex; gap: 8px; margin-top: 12px; }
+.form-buttons > * { flex: 1; }
+
+.button,
+.button-primary {
+  display: inline-block;
+  padding: 10px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--color-text);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button-primary {
+  border-color: var(--color-main);
+  background: var(--color-main);
+  color: #fff;
+  font-weight: bold;
+}
+.text-button {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--color-sub-text);
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.text-button.is-danger { color: var(--color-danger); }
+
+/* ---------- 絞り込み ---------- */
+.filter-chips {
+  display: flex;
+  gap: 6px;
+  padding: 2px 0 10px;
+  overflow-x: auto; /* 項目が多いときは横スクロール */
+}
+.filter-chips a {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 99px;
+  background: #fff;
+  color: var(--color-text);
+  font-size: 14px;
+  text-decoration: none;
+}
+.filter-chips a.is-current {
+  border-color: var(--color-main);
+  background: var(--color-main);
+  color: #fff;
+}
+
+/* ---------- フォーム：横並び（日付と時刻など） ---------- */
+.form-row { display: flex; gap: 8px; }
+.form-row > * { flex: 1; min-width: 0; }
+
+/* ---------- 行程 ---------- */
+.date-heading {
+  margin: 18px 4px 8px;
+  font-size: 15px;
+  color: var(--color-sub-text);
+}
+.date-heading.is-today { color: var(--color-main); }
+.plan-card {
+  display: flex;
+  gap: 12px;
+  border-left: 4px solid #9ca3af;
+}
+.plan-time {
+  min-width: 44px;
+  padding-top: 2px;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums; /* 数字の幅をそろえて時刻の縦位置をそろえる */
+}
+.plan-body { flex: 1; min-width: 0; }
+
+/* メンバーごとの色（config の members の並び順 0〜3 に対応） */
+.member-0 { --color-member: #2563eb; }
+.member-1 { --color-member: #db2777; }
+.member-2 { --color-member: #ea580c; }
+.member-3 { --color-member: #7c3aed; }
+.plan-card[class*="member-"] { border-left-color: var(--color-member); }
+.plan-card[class*="member-"] .member-tag { background: var(--color-member); color: #fff; }
