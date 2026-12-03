@@ -1,5 +1,0 @@
-# 設定やライブラリ、データを直接見られないようにする
-<FilesMatch "^(config|lib)\.php$|\.json$|\.md$">
-  Require all denied
-</FilesMatch>
-Options -Indexes
